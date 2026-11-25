@@ -33,3 +33,11 @@ Money is `numeric(14,2)`; never use floats for amounts.
 
 ## Workflow
 - Git from the start; **commit each feature separately** with a descriptive message. Keep this file updated when architecture or commands change.
+
+## Next.js 16 notes (learned the hard way)
+- Routing guard lives in `src/proxy.ts` (not middleware.ts). It only does an optimistic cookie check plus next-intl routing; real auth is `requireUser()` / `requireAdmin()` in `src/lib/session.ts`, which read the user from the DB on every request (so deactivation is immediate).
+- `cacheComponents` is deliberately OFF in `next.config.ts` (the scaffold enabled it). Every page here is per-user and dynamic; re-enable only as a conscious migration.
+- Server actions do NOT refresh the page by themselves: call `revalidatePath(...)` after mutations (see `admin/users/actions.ts`).
+- React 19 resets uncontrolled form fields after a form action; return the submitted values in the action state and use `defaultValue` (see `login/actions.ts`).
+- In proxy matcher strings avoid backslashes (a single `\.` in a JS string silently becomes `.`); use `[.]`.
+- Login has no rate limiting yet (bcrypt cost 12 only). Add one before exposing publicly.

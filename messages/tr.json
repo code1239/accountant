@@ -1,0 +1,62 @@
+{
+  "common": {
+    "appName": "Accountant",
+    "language": "Dil",
+    "save": "Kaydet",
+    "cancel": "Vazgeç",
+    "loading": "Yükleniyor..."
+  },
+  "nav": {
+    "dashboard": "Genel Bakış",
+    "adminUsers": "Kullanıcılar",
+    "logout": "Çıkış yap"
+  },
+  "login": {
+    "title": "Giriş yap",
+    "subtitle": "Hesabına erişmek için bilgilerini gir.",
+    "username": "Kullanıcı adı",
+    "password": "Şifre",
+    "submit": "Giriş yap",
+    "errorInvalid": "Kullanıcı adı veya şifre hatalı.",
+    "errorGeneric": "Giriş yapılamadı. Lütfen tekrar dene."
+  },
+  "dashboard": {
+    "title": "Genel Bakış",
+    "welcome": "Hoş geldin, {name}",
+    "placeholder": "Bu ayın özeti burada görünecek."
+  },
+  "admin": {
+    "usersTitle": "Kullanıcılar",
+    "usersSubtitle": "Kayıt herkese açık değil. Kullanıcıları yalnızca sen oluşturursun.",
+    "createTitle": "Yeni kullanıcı",
+    "username": "Kullanıcı adı",
+    "usernameHint": "Küçük harf, rakam, nokta, tire veya alt çizgi (en az 3 karakter).",
+    "password": "Şifre",
+    "passwordHint": "En az 10 karakter.",
+    "email": "E-posta (isteğe bağlı)",
+    "role": "Rol",
+    "roleAdmin": "Yönetici",
+    "roleUser": "Kullanıcı",
+    "locale": "Dil",
+    "create": "Kullanıcı oluştur",
+    "created": "Kullanıcı oluşturuldu.",
+    "listTitle": "Tüm kullanıcılar",
+    "colUser": "Kullanıcı",
+    "colRole": "Rol",
+    "colStatus": "Durum",
+    "colActions": "İşlemler",
+    "active": "Aktif",
+    "inactive": "Pasif",
+    "deactivate": "Pasifleştir",
+    "activate": "Aktifleştir",
+    "you": "sen",
+    "resetPassword": "Şifre sıfırla",
+    "newPassword": "Yeni şifre",
+    "passwordUpdated": "Şifre güncellendi.",
+    "errors": {
+      "invalid": "Girilen bilgiler geçersiz. Alanları kontrol et.",
+      "exists": "Bu kullanıcı adı zaten kullanılıyor.",
+      "generic": "Bir hata oluştu. Lütfen tekrar dene."
+    }
+  }
+}

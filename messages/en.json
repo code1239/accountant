@@ -1,0 +1,62 @@
+{
+  "common": {
+    "appName": "Accountant",
+    "language": "Language",
+    "save": "Save",
+    "cancel": "Cancel",
+    "loading": "Loading..."
+  },
+  "nav": {
+    "dashboard": "Overview",
+    "adminUsers": "Users",
+    "logout": "Log out"
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Enter your details to access your account.",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "errorInvalid": "Incorrect username or password.",
+    "errorGeneric": "Could not sign in. Please try again."
+  },
+  "dashboard": {
+    "title": "Overview",
+    "welcome": "Welcome, {name}",
+    "placeholder": "This month summary will appear here."
+  },
+  "admin": {
+    "usersTitle": "Users",
+    "usersSubtitle": "Sign-up is not public. Only you can create users.",
+    "createTitle": "New user",
+    "username": "Username",
+    "usernameHint": "Lowercase letters, digits, dot, dash or underscore (min 3 characters).",
+    "password": "Password",
+    "passwordHint": "At least 10 characters.",
+    "email": "Email (optional)",
+    "role": "Role",
+    "roleAdmin": "Admin",
+    "roleUser": "User",
+    "locale": "Language",
+    "create": "Create user",
+    "created": "User created.",
+    "listTitle": "All users",
+    "colUser": "User",
+    "colRole": "Role",
+    "colStatus": "Status",
+    "colActions": "Actions",
+    "active": "Active",
+    "inactive": "Inactive",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "you": "you",
+    "resetPassword": "Reset password",
+    "newPassword": "New password",
+    "passwordUpdated": "Password updated.",
+    "errors": {
+      "invalid": "The details are not valid. Check the fields.",
+      "exists": "This username is already taken.",
+      "generic": "Something went wrong. Please try again."
+    }
+  }
+}
