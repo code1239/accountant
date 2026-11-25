@@ -54,3 +54,10 @@ export function shiftMonth(month: string, delta: number): string {
   const t = addMonths(y, m, delta);
   return `${t.y}-${String(t.m).padStart(2, "0")}`;
 }
+
+/** Whole days from a to b (b - a), both YYYY-MM-DD. */
+export function diffDays(a: string, b: string): number {
+  const pa = parseDate(a);
+  const pb = parseDate(b);
+  return Math.round((Date.UTC(pb.y, pb.m - 1, pb.d) - Date.UTC(pa.y, pa.m - 1, pa.d)) / 86400000);
+}
