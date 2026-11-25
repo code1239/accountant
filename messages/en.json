@@ -24,6 +24,7 @@
     "password": "Password",
     "submit": "Sign in",
     "errorInvalid": "Incorrect username or password.",
+    "errorLocked": "Too many failed attempts. Please try again in 15 minutes.",
     "errorGeneric": "Could not sign in. Please try again.",
     "tagline": "Track your income and expenses in one place.",
     "f1": "Recurring income, expenses and installments are generated for you",

@@ -21,7 +21,7 @@ next-intl · zod + react-hook-form · Recharts · Resend + React Email · Vitest
 - Copy `.env.example` to `.env.local` and fill it in.
 
 ## Data model (`src/db/schema.ts`)
-users · categories · properties · recurring_rules · installment_plans · transactions.
+users · categories · properties · recurring_rules · installment_plans · transactions · login_attempts.
 `transactions` is the single source of truth: every screen and report reads it. Recurring rules and
 installment plans only *generate* transaction rows (12-month horizon, extended by the daily cron).
 Money is `numeric(14,2)`; never use floats for amounts.
@@ -43,7 +43,7 @@ Money is `numeric(14,2)`; never use floats for amounts.
 - React 19 resets uncontrolled form fields after a form action; return the submitted values in the action state and use `defaultValue` (see `login/actions.ts`).
 - In proxy matcher strings avoid backslashes (a single `\.` in a JS string silently becomes `.`); use `[.]`.
 - Idle timeout (30 min, `src/lib/idle.ts`): the JWT session `maxAge` is 30 min and `src/proxy.ts` is wrapped in Auth.js `auth()` (edge-light config in `src/auth.config.ts`), so every page request re-issues the cookie; an expired cookie redirects to `/login?reason=expired`. `components/IdleTimeout.tsx` signs out after 30 min without mouse/keyboard activity (shared across tabs via localStorage) and pings `/api/auth/session` every 5 min while the user is active, so long form filling does not expire the session. Server components cannot set cookies, so `auth()` there never refreshes it.
-- Login has no rate limiting yet (bcrypt cost 12 only). Add one before exposing publicly.
+- Login rate limiting (`src/lib/login-limit.ts`, `db/queries/login-attempts.ts`): failed sign-ins are stored in `login_attempts` (no `user_id`, pre-auth table). 5 failures per username or 20 per IP within 15 minutes block further attempts before bcrypt runs; a successful sign-in clears that username; rows older than a day are pruned.
 
 ## Recurring rules (src/lib/materialize.ts)
 - `syncRuleTransactions` generates rows from the start of the current month up to 12 months ahead. Past months are never generated.

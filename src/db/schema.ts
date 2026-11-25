@@ -133,3 +133,23 @@ export type Property = typeof properties.$inferSelect;
 export type RecurringRule = typeof recurringRules.$inferSelect;
 export type InstallmentPlan = typeof installmentPlans.$inferSelect;
 export type Transaction = typeof transactions.$inferSelect;
+
+/**
+ * Failed sign-in attempts, used for login rate limiting (src/lib/login-limit.ts).
+ * Written before anyone is authenticated, so unlike the other tables it has no user_id.
+ * Rows older than a day are pruned on the next failure.
+ */
+export const loginAttempts = pgTable(
+  "login_attempts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    username: varchar("username", { length: 64 }).notNull(),
+    ip: varchar("ip", { length: 64 }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("login_attempts_username_idx").on(t.username, t.createdAt),
+    index("login_attempts_ip_idx").on(t.ip, t.createdAt),
+    index("login_attempts_created_idx").on(t.createdAt),
+  ],
+);

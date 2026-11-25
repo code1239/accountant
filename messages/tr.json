@@ -24,6 +24,7 @@
     "password": "Şifre",
     "submit": "Giriş yap",
     "errorInvalid": "Kullanıcı adı veya şifre hatalı.",
+    "errorLocked": "Çok fazla hatalı deneme yapıldı. Lütfen 15 dakika sonra tekrar dene.",
     "errorGeneric": "Giriş yapılamadı. Lütfen tekrar dene.",
     "tagline": "Gelir ve giderlerini tek yerden takip et.",
     "f1": "Düzenli gelir, gider ve taksitler otomatik oluşur",

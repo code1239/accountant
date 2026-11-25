@@ -39,7 +39,11 @@ export function LoginForm() {
       </div>
       {state.error && (
         <p role="alert" className="text-sm text-danger">
-          {state.error === "invalid" ? t("errorInvalid") : t("errorGeneric")}
+          {state.error === "invalid"
+            ? t("errorInvalid")
+            : state.error === "locked"
+              ? t("errorLocked")
+              : t("errorGeneric")}
         </p>
       )}
       <button type="submit" disabled={pending} className={`${btnCls} w-full`}>
