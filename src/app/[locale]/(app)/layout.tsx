@@ -1,7 +1,9 @@
+import { LogOut } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { Logo } from "@/components/Logo";
 import { NavLinks, type NavItem } from "@/components/NavLinks";
-import { btnGhostCls } from "@/components/ui";
+import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { requireUser } from "@/lib/session";
 import { logoutAction } from "./actions";
 
@@ -18,20 +20,33 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="flex shrink-0 flex-col gap-6 border-b border-border bg-card p-4 md:w-60 md:border-b-0 md:border-r">
-        <span className="text-xl font-semibold text-primary">Accountant</span>
+      <aside className="flex shrink-0 flex-col gap-8 bg-sidebar p-5 md:sticky md:top-0 md:h-screen md:w-64">
+        <Logo onDark />
         <NavLinks items={items} />
-        <div className="mt-auto flex flex-col gap-3">
-          <LanguageSwitcher />
-          <p className="truncate text-xs text-muted">{user.username}</p>
-          <form action={logoutAction}>
-            <button type="submit" className={`${btnGhostCls} w-full`}>
-              {t("logout")}
-            </button>
-          </form>
+        <div className="mt-auto flex flex-col gap-4">
+          <div className="flex items-center justify-between">
+            <LanguageSwitcher variant="sidebar" />
+            <ThemeSwitch variant="sidebar" />
+          </div>
+          <div className="flex items-center gap-3 rounded-xl bg-sidebar-active p-3">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold uppercase text-primary-foreground">
+              {user.username.charAt(0)}
+            </span>
+            <p className="min-w-0 flex-1 truncate text-sm font-medium text-white">{user.username}</p>
+            <form action={logoutAction}>
+              <button
+                type="submit"
+                aria-label={t("logout")}
+                title={t("logout")}
+                className="rounded-lg p-1.5 text-sidebar-foreground transition hover:bg-sidebar-active hover:text-white"
+              >
+                <LogOut size={16} />
+              </button>
+            </form>
+          </div>
         </div>
       </aside>
-      <main className="flex-1 p-4 md:p-8">{children}</main>
+      <main className="flex-1 p-4 md:p-10">{children}</main>
     </div>
   );
 }

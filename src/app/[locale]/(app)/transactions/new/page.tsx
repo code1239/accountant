@@ -11,7 +11,7 @@ export default async function NewTransactionPage() {
   const categories = await listCategories(user.id);
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <h1 className="text-2xl font-semibold">{t("newTitle")}</h1>
+      <h1 className="text-2xl font-bold tracking-tight">{t("newTitle")}</h1>
       <div className={cardCls}>
         <TransactionForm
           categories={categories.map((c) => ({ id: c.id, name: c.name, type: c.type }))}

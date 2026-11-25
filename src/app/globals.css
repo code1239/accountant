@@ -1,29 +1,42 @@
 @import "tailwindcss";
 
+/* Light is the default theme. Dark applies when <html data-theme="dark">. */
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  color-scheme: light;
+  --background: #f4f5fb;
+  --foreground: #181b3a;
   --card: #ffffff;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --primary: #0f766e;
+  --muted: #666c92;
+  --border: #e4e6f2;
+  --primary: #5b5bd6;
   --primary-foreground: #ffffff;
-  --danger: #b91c1c;
-  --success: #15803d;
+  --success: #059669;
+  --danger: #e11d48;
+  --warning: #d97706;
+  --sidebar: #15183d;
+  --sidebar-foreground: #c6caf2;
+  --sidebar-muted: #8388bd;
+  --sidebar-active: rgba(255, 255, 255, 0.1);
+  --shadow: 0 1px 2px rgba(24, 27, 58, 0.04), 0 8px 24px rgba(24, 27, 58, 0.06);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b1120;
-    --foreground: #e2e8f0;
-    --card: #111827;
-    --muted: #94a3b8;
-    --border: #1f2937;
-    --primary: #14b8a6;
-    --primary-foreground: #042f2e;
-    --danger: #f87171;
-    --success: #4ade80;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0c0e1f;
+  --foreground: #e8eaff;
+  --card: #151833;
+  --muted: #8d93c6;
+  --border: #25294f;
+  --primary: #8b8bf5;
+  --primary-foreground: #0c0e1f;
+  --success: #34d399;
+  --danger: #fb7185;
+  --warning: #fbbf24;
+  --sidebar: #090a18;
+  --sidebar-foreground: #c6caf2;
+  --sidebar-muted: #7479ad;
+  --sidebar-active: rgba(139, 139, 245, 0.16);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 @theme inline {
@@ -34,13 +47,20 @@
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-danger: var(--danger);
   --color-success: var(--success);
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-active: var(--sidebar-active);
+  --shadow-card: var(--shadow);
+  --font-sans: var(--font-sans-app), system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }

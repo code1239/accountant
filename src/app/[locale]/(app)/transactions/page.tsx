@@ -1,6 +1,7 @@
+import { TrendingDown, TrendingUp, Wallet } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ConfirmButton } from "@/components/ConfirmButton";
-import { btnCls, btnGhostCls, cardCls, inputCls } from "@/components/ui";
+import { btnCls, btnGhostCls, cardCls, inputCls, pillCls } from "@/components/ui";
 import { listTransactions } from "@/db/queries/transactions";
 import { Link } from "@/i18n/navigation";
 import { formatDate, formatMonth, makeDate, shiftMonth, todayIn } from "@/lib/dates";
@@ -43,20 +44,36 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
   });
 
   const cards = [
-    { label: t("income"), planned: plannedIncome, realized: paidIncome, tone: "text-success" },
-    { label: t("expense"), planned: plannedExpense, realized: paidExpense, tone: "text-danger" },
+    {
+      label: t("income"),
+      planned: plannedIncome,
+      realized: paidIncome,
+      tone: "text-success",
+      chip: "bg-success/10 text-success",
+      Icon: TrendingUp,
+    },
+    {
+      label: t("expense"),
+      planned: plannedExpense,
+      realized: paidExpense,
+      tone: "text-danger",
+      chip: "bg-danger/10 text-danger",
+      Icon: TrendingDown,
+    },
     {
       label: t("net"),
       planned: plannedIncome - plannedExpense,
       realized: paidIncome - paidExpense,
       tone: "text-foreground",
+      chip: "bg-primary/10 text-primary",
+      Icon: Wallet,
     },
   ];
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
         <Link href="/transactions/new" className={btnCls}>
           {t("new")}
         </Link>
@@ -75,8 +92,13 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
       <div className="grid gap-4 sm:grid-cols-3">
         {cards.map((c) => (
           <div key={c.label} className={cardCls}>
-            <p className="text-sm text-muted">{c.label}</p>
-            <p className={`mt-1 text-2xl font-semibold ${c.tone}`}>{money(c.planned)}</p>
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium text-muted">{c.label}</p>
+              <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${c.chip}`}>
+                <c.Icon size={16} />
+              </span>
+            </div>
+            <p className={`mt-2 text-2xl font-bold tracking-tight ${c.tone}`}>{money(c.planned)}</p>
             <p className="mt-1 text-xs text-muted">
               {t("realized")}: {money(c.realized)}
             </p>
@@ -153,11 +175,11 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
                     </td>
                     <td className="py-3 pr-4">
                       {r.status === "paid" ? (
-                        <span className="text-success">{t("paid")}</span>
+                        <span className={`${pillCls} bg-success/10 text-success`}>{t("paid")}</span>
                       ) : overdue ? (
-                        <span className="font-medium text-danger">{t("overdue")}</span>
+                        <span className={`${pillCls} bg-danger/10 text-danger`}>{t("overdue")}</span>
                       ) : (
-                        <span className="text-muted">{t("pending")}</span>
+                        <span className={`${pillCls} bg-warning/10 text-warning`}>{t("pending")}</span>
                       )}
                     </td>
                     <td className="py-3">

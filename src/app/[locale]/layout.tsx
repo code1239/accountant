@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { routing } from "@/i18n/routing";
+import { getTheme } from "@/lib/theme";
 import "../globals.css";
 
-const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin", "latin-ext"] });
+const font = Plus_Jakarta_Sans({ variable: "--font-sans-app", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
   title: { default: "Accountant", template: "%s | Accountant" },
@@ -25,8 +26,9 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
+  const theme = await getTheme();
   return (
-    <html lang={locale} className={`${geist.variable} h-full antialiased`}>
+    <html lang={locale} data-theme={theme} suppressHydrationWarning className={font.variable + " h-full antialiased"}>
       <body className="min-h-full">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

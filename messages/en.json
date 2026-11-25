@@ -4,7 +4,8 @@
     "language": "Language",
     "save": "Save",
     "cancel": "Cancel",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "toggleTheme": "Light / dark theme"
   },
   "nav": {
     "dashboard": "Overview",
@@ -20,7 +21,11 @@
     "password": "Password",
     "submit": "Sign in",
     "errorInvalid": "Incorrect username or password.",
-    "errorGeneric": "Could not sign in. Please try again."
+    "errorGeneric": "Could not sign in. Please try again.",
+    "tagline": "Track your income and expenses in one place.",
+    "f1": "Recurring income, expenses and installments are generated for you",
+    "f2": "See your monthly and yearly position at a glance",
+    "f3": "Optional email reminders for rent due dates"
   },
   "dashboard": {
     "title": "Overview",

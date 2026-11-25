@@ -7,7 +7,7 @@ export default async function DashboardPage() {
   const t = await getTranslations("dashboard");
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
       <div className={cardCls}>
         <p className="font-medium">{t("welcome", { name: user.username })}</p>
         <p className="mt-1 text-sm text-muted">{t("placeholder")}</p>

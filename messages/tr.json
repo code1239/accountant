@@ -4,7 +4,8 @@
     "language": "Dil",
     "save": "Kaydet",
     "cancel": "Vazgeç",
-    "loading": "Yükleniyor..."
+    "loading": "Yükleniyor...",
+    "toggleTheme": "Açık / koyu tema"
   },
   "nav": {
     "dashboard": "Genel Bakış",
@@ -20,7 +21,11 @@
     "password": "Şifre",
     "submit": "Giriş yap",
     "errorInvalid": "Kullanıcı adı veya şifre hatalı.",
-    "errorGeneric": "Giriş yapılamadı. Lütfen tekrar dene."
+    "errorGeneric": "Giriş yapılamadı. Lütfen tekrar dene.",
+    "tagline": "Gelir ve giderlerini tek yerden takip et.",
+    "f1": "Düzenli gelir, gider ve taksitler otomatik oluşur",
+    "f2": "Aylık ve yıllık durumunu tek bakışta gör",
+    "f3": "Kira vadelerinde isteğe bağlı e-posta hatırlatması"
   },
   "dashboard": {
     "title": "Genel Bakış",
