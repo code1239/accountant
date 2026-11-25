@@ -1,7 +1,7 @@
 import { BarChart3, BellRing, Repeat } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { Logo } from "@/components/Logo";
+import { APP_NAME, Logo } from "@/components/Logo";
 import { ThemeSwitch } from "@/components/ThemeSwitch";
 import { redirect } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/session";
@@ -35,7 +35,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             ))}
           </ul>
         </div>
-        <p className="relative text-xs text-indigo-200/70">Accountant</p>
+        <p className="relative text-xs text-indigo-200/70">{APP_NAME}</p>
       </section>
 
       <section className="flex flex-col px-6 py-6">

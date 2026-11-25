@@ -1,4 +1,6 @@
-# Accountant
+# Muhasebeci
+
+App name: **Muhasebeci** (both languages; `APP_NAME` in `src/components/Logo.tsx`, mark in `LogoMark` and `src/app/icon.svg`). Repo and folder are still called accountant.
 
 Multi-user income/expense tracker (SaaS). No public sign-up: an admin creates users (username + password).
 UI languages: Turkish (default) and English. One currency per user, default TRY (display only, no FX).
