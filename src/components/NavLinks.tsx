@@ -2,7 +2,10 @@
 
 import { Link, usePathname } from "@/i18n/navigation";
 
-export type NavItem = { href: "/dashboard" | "/admin/users"; label: string };
+export type NavItem = {
+  href: "/dashboard" | "/transactions" | "/categories" | "/admin/users";
+  label: string;
+};
 
 export function NavLinks({ items }: { items: NavItem[] }) {
   const pathname = usePathname();

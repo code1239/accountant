@@ -28,3 +28,29 @@ export function addDays(date: string, days: number): string {
   const dt = new Date(Date.UTC(y, m - 1, d + days));
   return makeDate(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
 }
+
+export function formatDate(date: string, locale: string): string {
+  const { y, m, d } = parseDate(date);
+  return new Intl.DateTimeFormat(locale === "tr" ? "tr-TR" : "en-US", {
+    timeZone: "UTC",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+
+/** month is "YYYY-MM". */
+export function formatMonth(month: string, locale: string): string {
+  const [y, m] = month.split("-").map(Number);
+  return new Intl.DateTimeFormat(locale === "tr" ? "tr-TR" : "en-US", {
+    timeZone: "UTC",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(Date.UTC(y, m - 1, 1)));
+}
+
+export function shiftMonth(month: string, delta: number): string {
+  const [y, m] = month.split("-").map(Number);
+  const t = addMonths(y, m, delta);
+  return `${t.y}-${String(t.m).padStart(2, "0")}`;
+}

@@ -9,7 +9,9 @@
   "nav": {
     "dashboard": "Overview",
     "adminUsers": "Users",
-    "logout": "Log out"
+    "logout": "Log out",
+    "transactions": "Transactions",
+    "categories": "Categories"
   },
   "login": {
     "title": "Sign in",
@@ -57,6 +59,78 @@
       "invalid": "The details are not valid. Check the fields.",
       "exists": "This username is already taken.",
       "generic": "Something went wrong. Please try again."
+    }
+  },
+  "transactions": {
+    "title": "Transactions",
+    "new": "New transaction",
+    "editTitle": "Edit transaction",
+    "newTitle": "New transaction",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "allTypes": "All types",
+    "allStatuses": "All statuses",
+    "allCategories": "All categories",
+    "filter": "Filter",
+    "income": "Income",
+    "expense": "Expense",
+    "net": "Net",
+    "planned": "Planned",
+    "realized": "Realized",
+    "pending": "Pending",
+    "paid": "Paid",
+    "overdue": "Overdue",
+    "colDate": "Date",
+    "colTitle": "Description",
+    "colCategory": "Category",
+    "colAmount": "Amount",
+    "colStatus": "Status",
+    "colActions": "Actions",
+    "empty": "No records for this period.",
+    "markPaid": "Mark paid",
+    "markPending": "Mark pending",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Are you sure you want to delete this record?",
+    "sourceRecurring": "Recurring",
+    "sourceInstallment": "Installment",
+    "form": {
+      "type": "Type",
+      "title": "Description",
+      "category": "Category",
+      "noCategory": "Uncategorized",
+      "amount": "Amount",
+      "dueDate": "Date",
+      "status": "Status",
+      "note": "Note",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "invalid": "The details are not valid. Check the fields.",
+      "category": "The selected category does not match this transaction type.",
+      "notFound": "Record not found."
+    }
+  },
+  "categories": {
+    "title": "Categories",
+    "subtitle": "Edit categories to group your income and expenses.",
+    "incomeTitle": "Income categories",
+    "expenseTitle": "Expense categories",
+    "addTitle": "New category",
+    "name": "Name",
+    "color": "Color",
+    "type": "Type",
+    "income": "Income",
+    "expense": "Expense",
+    "add": "Add",
+    "save": "Save",
+    "delete": "Delete",
+    "confirmDelete": "Delete this category? Records in it become uncategorized.",
+    "empty": "No categories yet.",
+    "saved": "Saved.",
+    "errors": {
+      "invalid": "The details are not valid."
     }
   }
 }

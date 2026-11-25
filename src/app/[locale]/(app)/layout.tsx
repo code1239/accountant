@@ -9,7 +9,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const user = await requireUser();
   const t = await getTranslations("nav");
 
-  const items: NavItem[] = [{ href: "/dashboard", label: t("dashboard") }];
+  const items: NavItem[] = [
+    { href: "/dashboard", label: t("dashboard") },
+    { href: "/transactions", label: t("transactions") },
+    { href: "/categories", label: t("categories") },
+  ];
   if (user.role === "admin") items.push({ href: "/admin/users", label: t("adminUsers") });
 
   return (

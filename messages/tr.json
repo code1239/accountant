@@ -9,7 +9,9 @@
   "nav": {
     "dashboard": "Genel Bakış",
     "adminUsers": "Kullanıcılar",
-    "logout": "Çıkış yap"
+    "logout": "Çıkış yap",
+    "transactions": "İşlemler",
+    "categories": "Kategoriler"
   },
   "login": {
     "title": "Giriş yap",
@@ -57,6 +59,78 @@
       "invalid": "Girilen bilgiler geçersiz. Alanları kontrol et.",
       "exists": "Bu kullanıcı adı zaten kullanılıyor.",
       "generic": "Bir hata oluştu. Lütfen tekrar dene."
+    }
+  },
+  "transactions": {
+    "title": "İşlemler",
+    "new": "Yeni işlem",
+    "editTitle": "İşlemi düzenle",
+    "newTitle": "Yeni işlem",
+    "prevMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "allTypes": "Tüm türler",
+    "allStatuses": "Tüm durumlar",
+    "allCategories": "Tüm kategoriler",
+    "filter": "Filtrele",
+    "income": "Gelir",
+    "expense": "Gider",
+    "net": "Net",
+    "planned": "Planlanan",
+    "realized": "Gerçekleşen",
+    "pending": "Bekliyor",
+    "paid": "Ödendi",
+    "overdue": "Gecikmiş",
+    "colDate": "Tarih",
+    "colTitle": "Açıklama",
+    "colCategory": "Kategori",
+    "colAmount": "Tutar",
+    "colStatus": "Durum",
+    "colActions": "İşlemler",
+    "empty": "Bu dönem için kayıt yok.",
+    "markPaid": "Ödendi yap",
+    "markPending": "Bekliyor yap",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "confirmDelete": "Bu kaydı silmek istediğine emin misin?",
+    "sourceRecurring": "Düzenli",
+    "sourceInstallment": "Taksit",
+    "form": {
+      "type": "Tür",
+      "title": "Açıklama",
+      "category": "Kategori",
+      "noCategory": "Kategorisiz",
+      "amount": "Tutar",
+      "dueDate": "Tarih",
+      "status": "Durum",
+      "note": "Not",
+      "save": "Kaydet",
+      "cancel": "Vazgeç"
+    },
+    "errors": {
+      "invalid": "Girilen bilgiler geçersiz. Alanları kontrol et.",
+      "category": "Seçilen kategori bu işlem türüne uygun değil.",
+      "notFound": "Kayıt bulunamadı."
+    }
+  },
+  "categories": {
+    "title": "Kategoriler",
+    "subtitle": "Gelir ve giderlerini gruplamak için kategorilerini düzenle.",
+    "incomeTitle": "Gelir kategorileri",
+    "expenseTitle": "Gider kategorileri",
+    "addTitle": "Yeni kategori",
+    "name": "Ad",
+    "color": "Renk",
+    "type": "Tür",
+    "income": "Gelir",
+    "expense": "Gider",
+    "add": "Ekle",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "confirmDelete": "Kategori silinsin mi? Bu kategorideki kayıtlar kategorisiz kalır.",
+    "empty": "Henüz kategori yok.",
+    "saved": "Kaydedildi.",
+    "errors": {
+      "invalid": "Girilen bilgiler geçersiz."
     }
   }
 }
