@@ -37,3 +37,17 @@ export function generateOccurrences(rule: RuleSchedule, from: string, to: string
   }
   return out;
 }
+
+/**
+ * Drops generated dates whose period (month, or year for yearly rules) already has a kept row,
+ * so editing a rule never creates a second row next to a paid or hand-edited one.
+ */
+export function skipOccupiedPeriods(
+  dates: string[],
+  existingDates: string[],
+  frequency: "monthly" | "yearly",
+): string[] {
+  const key = (d: string) => (frequency === "yearly" ? d.slice(0, 4) : d.slice(0, 7));
+  const taken = new Set(existingDates.map(key));
+  return dates.filter((d) => !taken.has(key(d)));
+}

@@ -41,3 +41,10 @@ Money is `numeric(14,2)`; never use floats for amounts.
 - React 19 resets uncontrolled form fields after a form action; return the submitted values in the action state and use `defaultValue` (see `login/actions.ts`).
 - In proxy matcher strings avoid backslashes (a single `\.` in a JS string silently becomes `.`); use `[.]`.
 - Login has no rate limiting yet (bcrypt cost 12 only). Add one before exposing publicly.
+
+## Recurring rules (src/lib/materialize.ts)
+- `syncRuleTransactions` generates rows from the start of the current month up to 12 months ahead. Past months are never generated.
+- Rebuild (after create/edit/toggle) first deletes rows that are pending, not hand-edited and from this month on; paid or edited rows stay, and a month/year that already has a kept row is not generated again (`skipOccupiedPeriods`).
+- Extend mode (`rebuild = false`, for the daily cron) only adds missing periods and never deletes.
+- `transactions.rule_id` and `installment_plan_id` are `ON DELETE SET NULL`, so deleting a rule or plan keeps its history.
+- Editing a generated row by hand sets `is_overridden = true`, which protects it from regeneration.

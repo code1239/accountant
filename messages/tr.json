@@ -12,7 +12,9 @@
     "adminUsers": "Kullanıcılar",
     "logout": "Çıkış yap",
     "transactions": "İşlemler",
-    "categories": "Kategoriler"
+    "categories": "Kategoriler",
+    "recurring": "Düzenli Kalemler",
+    "installments": "Taksitler"
   },
   "login": {
     "title": "Giriş yap",
@@ -136,6 +138,60 @@
     "saved": "Kaydedildi.",
     "errors": {
       "invalid": "Girilen bilgiler geçersiz."
+    }
+  },
+  "recurring": {
+    "title": "Düzenli kalemler",
+    "subtitle": "Maaş, kira, aidat gibi tekrar eden gelir ve giderler. Kayıtlar önümüzdeki 12 ay için otomatik oluşturulur.",
+    "new": "Yeni kural",
+    "newTitle": "Yeni düzenli kalem",
+    "editTitle": "Düzenli kalemi düzenle",
+    "empty": "Henüz düzenli kalem yok.",
+    "colTitle": "Açıklama",
+    "colCategory": "Kategori",
+    "colAmount": "Tutar",
+    "colSchedule": "Tekrar",
+    "colPeriod": "Dönem",
+    "colStatus": "Durum",
+    "colActions": "İşlemler",
+    "income": "Gelir",
+    "expense": "Gider",
+    "monthlyOn": "Her ayın {day}. günü",
+    "yearlyOn": "Her yıl {date}",
+    "from": "{date} tarihinden",
+    "until": "{date} tarihine kadar",
+    "noEnd": "süresiz",
+    "active": "Aktif",
+    "inactive": "Pasif",
+    "activate": "Aktifleştir",
+    "deactivate": "Pasifleştir",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "confirmDelete": "Kural silinsin mi? Gelecekteki ödenmemiş kayıtlar silinir; geçmiş, ödenmiş ve elle değiştirilmiş kayıtlar korunur.",
+    "info": "Kaydedince önümüzdeki 12 ay için kayıtlar oluşturulur. Ödenmiş veya elle değiştirilmiş kayıtlar korunur.",
+    "form": {
+      "type": "Tür",
+      "title": "Açıklama",
+      "category": "Kategori",
+      "noCategory": "Kategorisiz",
+      "amount": "Tutar",
+      "frequency": "Tekrar",
+      "monthly": "Her ay",
+      "yearly": "Her yıl",
+      "dayOfMonth": "Ayın günü",
+      "monthOfYear": "Ay",
+      "startDate": "Başlangıç",
+      "endDate": "Bitiş (isteğe bağlı)",
+      "endHint": "Boş bırakırsan süresiz devam eder.",
+      "isActive": "Aktif",
+      "save": "Kaydet",
+      "cancel": "Vazgeç"
+    },
+    "errors": {
+      "invalid": "Girilen bilgiler geçersiz. Alanları kontrol et.",
+      "category": "Seçilen kategori bu türe uygun değil.",
+      "dates": "Bitiş tarihi başlangıçtan önce olamaz.",
+      "notFound": "Kayıt bulunamadı."
     }
   }
 }

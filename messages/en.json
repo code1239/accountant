@@ -12,7 +12,9 @@
     "adminUsers": "Users",
     "logout": "Log out",
     "transactions": "Transactions",
-    "categories": "Categories"
+    "categories": "Categories",
+    "recurring": "Recurring",
+    "installments": "Installments"
   },
   "login": {
     "title": "Sign in",
@@ -136,6 +138,60 @@
     "saved": "Saved.",
     "errors": {
       "invalid": "The details are not valid."
+    }
+  },
+  "recurring": {
+    "title": "Recurring items",
+    "subtitle": "Repeating income and expenses such as salary, rent and fees. Records are generated for the next 12 months.",
+    "new": "New rule",
+    "newTitle": "New recurring item",
+    "editTitle": "Edit recurring item",
+    "empty": "No recurring items yet.",
+    "colTitle": "Description",
+    "colCategory": "Category",
+    "colAmount": "Amount",
+    "colSchedule": "Repeats",
+    "colPeriod": "Period",
+    "colStatus": "Status",
+    "colActions": "Actions",
+    "income": "Income",
+    "expense": "Expense",
+    "monthlyOn": "Every month on day {day}",
+    "yearlyOn": "Every year on {date}",
+    "from": "from {date}",
+    "until": "until {date}",
+    "noEnd": "no end",
+    "active": "Active",
+    "inactive": "Inactive",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Delete this rule? Future unpaid records are removed; past, paid and hand-edited records are kept.",
+    "info": "Saving generates records for the next 12 months. Paid or hand-edited records are kept.",
+    "form": {
+      "type": "Type",
+      "title": "Description",
+      "category": "Category",
+      "noCategory": "Uncategorized",
+      "amount": "Amount",
+      "frequency": "Repeats",
+      "monthly": "Every month",
+      "yearly": "Every year",
+      "dayOfMonth": "Day of month",
+      "monthOfYear": "Month",
+      "startDate": "Start",
+      "endDate": "End (optional)",
+      "endHint": "Leave empty to repeat forever.",
+      "isActive": "Active",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "invalid": "The details are not valid. Check the fields.",
+      "category": "The selected category does not match this type.",
+      "dates": "The end date cannot be before the start date.",
+      "notFound": "Record not found."
     }
   }
 }

@@ -111,9 +111,9 @@ export const transactions = pgTable(
     status: txStatusEnum("status").notNull().default("pending"),
     paidAt: timestamp("paid_at", { withTimezone: true }),
     source: txSourceEnum("source").notNull().default("manual"),
-    ruleId: uuid("rule_id").references(() => recurringRules.id, { onDelete: "cascade" }),
+    ruleId: uuid("rule_id").references(() => recurringRules.id, { onDelete: "set null" }),
     installmentPlanId: uuid("installment_plan_id").references(() => installmentPlans.id, {
-      onDelete: "cascade",
+      onDelete: "set null",
     }),
     installmentNo: integer("installment_no"),
     isOverridden: boolean("is_overridden").notNull().default(false),
