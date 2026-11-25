@@ -4,6 +4,7 @@ import { and, eq } from "drizzle-orm";
 import { getLocale } from "next-intl/server";
 import { z } from "zod";
 import { db } from "@/db";
+import { propertyBelongsToUser } from "@/db/queries/properties";
 import { categoryBelongsToUser, getTransaction } from "@/db/queries/transactions";
 import { transactions } from "@/db/schema";
 import { redirect } from "@/i18n/navigation";
@@ -11,12 +12,13 @@ import { revalidateApp } from "@/lib/revalidate";
 import { requireUser } from "@/lib/session";
 import { amountSchema, dateSchema, uuidOrEmpty } from "@/lib/validation";
 
-export type TxState = { error?: "invalid" | "category" | "notFound" };
+export type TxState = { error?: "invalid" | "category" | "property" | "notFound" };
 
 const txSchema = z.object({
   type: z.enum(["income", "expense"]),
   title: z.string().trim().min(1).max(160),
   categoryId: uuidOrEmpty,
+  propertyId: uuidOrEmpty.optional(),
   amount: amountSchema,
   dueDate: dateSchema,
   status: z.enum(["pending", "paid"]),
@@ -32,11 +34,14 @@ export async function saveTransactionAction(_prev: TxState, formData: FormData):
     return { error: "category" };
   }
 
+  if (d.propertyId && !(await propertyBelongsToUser(user.id, d.propertyId))) return { error: "property" };
+
   const idParse = z.string().uuid().safeParse(formData.get("id"));
   const base = {
     type: d.type,
     title: d.title,
     categoryId: d.categoryId || null,
+    propertyId: d.propertyId || null,
     amount: d.amount,
     dueDate: d.dueDate,
     status: d.status,

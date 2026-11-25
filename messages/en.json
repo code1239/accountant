@@ -14,7 +14,8 @@
     "transactions": "Transactions",
     "categories": "Categories",
     "recurring": "Recurring",
-    "installments": "Installments"
+    "installments": "Installments",
+    "properties": "Properties"
   },
   "login": {
     "title": "Sign in",
@@ -135,12 +136,15 @@
       "status": "Status",
       "note": "Note",
       "save": "Save",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "property": "Property (optional)",
+      "noProperty": "No property"
     },
     "errors": {
       "invalid": "The details are not valid. Check the fields.",
       "category": "The selected category does not match this transaction type.",
-      "notFound": "Record not found."
+      "notFound": "Record not found.",
+      "property": "The selected property was not found."
     }
   },
   "categories": {
@@ -209,13 +213,16 @@
       "endHint": "Leave empty to repeat forever.",
       "isActive": "Active",
       "save": "Save",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "property": "Property (optional)",
+      "noProperty": "No property"
     },
     "errors": {
       "invalid": "The details are not valid. Check the fields.",
       "category": "The selected category does not match this type.",
       "dates": "The end date cannot be before the start date.",
-      "notFound": "Record not found."
+      "notFound": "Record not found.",
+      "property": "The selected property was not found."
     }
   },
   "installments": {
@@ -251,6 +258,60 @@
     "errors": {
       "invalid": "The details are not valid. Check the fields.",
       "category": "The selected category is not an expense category.",
+      "notFound": "Record not found."
+    }
+  },
+  "properties": {
+    "title": "Properties",
+    "subtitle": "Keep track of the apartments you rent out or manage. Link rent income to a property to see collection per property.",
+    "new": "New property",
+    "newTitle": "New property",
+    "editTitle": "Edit property",
+    "empty": "No properties yet.",
+    "name": "Property name",
+    "address": "Address",
+    "tenantName": "Tenant",
+    "tenantPhone": "Tenant phone",
+    "notes": "Notes",
+    "monthlyRent": "Monthly rent",
+    "noRent": "No rent rule",
+    "overdue": "{count} overdue",
+    "archived": "Archived",
+    "edit": "Edit",
+    "archive": "Archive",
+    "unarchive": "Unarchive",
+    "delete": "Delete",
+    "confirmDelete": "Delete this property? Linked records are kept; only the property link is removed.",
+    "showArchived": "Show archived",
+    "hideArchived": "Hide archived",
+    "detail": {
+      "tenant": "Tenant",
+      "phone": "Phone",
+      "address": "Address",
+      "notes": "Notes",
+      "year": "Year",
+      "expected": "Expected",
+      "collected": "Collected",
+      "overdueAmount": "Overdue",
+      "records": "Rent records",
+      "noRecords": "No income records linked to this property this year.",
+      "markPaid": "Mark collected",
+      "markPending": "Mark pending",
+      "date": "Date",
+      "description": "Description",
+      "amount": "Amount",
+      "status": "Status",
+      "paid": "Collected",
+      "pending": "Pending",
+      "late": "Overdue",
+      "back": "Back to properties"
+    },
+    "form": {
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "invalid": "The details are not valid. Check the fields.",
       "notFound": "Record not found."
     }
   }

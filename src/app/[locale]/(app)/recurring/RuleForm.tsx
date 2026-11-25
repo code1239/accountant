@@ -11,6 +11,7 @@ export type RuleFormInitial = {
   type: "income" | "expense";
   title: string;
   categoryId: string;
+  propertyId: string;
   amount: string;
   frequency: "monthly" | "yearly";
   dayOfMonth: string;
@@ -21,14 +22,17 @@ export type RuleFormInitial = {
 };
 
 export type RuleCategoryOption = { id: string; name: string; type: "income" | "expense" };
+export type RulePropertyOption = { id: string; name: string };
 
 export function RuleForm({
   initial,
   categories,
+  properties,
   monthNames,
 }: {
   initial: RuleFormInitial;
   categories: RuleCategoryOption[];
+  properties: RulePropertyOption[];
   monthNames: string[];
 }) {
   const t = useTranslations("recurring");
@@ -78,6 +82,19 @@ export function RuleForm({
           {options.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label htmlFor="r-property" className={labelCls}>
+          {t("form.property")}
+        </label>
+        <select id="r-property" name="propertyId" defaultValue={initial.propertyId} className={inputCls}>
+          <option value="">{t("form.noProperty")}</option>
+          {properties.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.name}
             </option>
           ))}
         </select>

@@ -14,7 +14,8 @@
     "transactions": "İşlemler",
     "categories": "Kategoriler",
     "recurring": "Düzenli Kalemler",
-    "installments": "Taksitler"
+    "installments": "Taksitler",
+    "properties": "Mülkler"
   },
   "login": {
     "title": "Giriş yap",
@@ -135,12 +136,15 @@
       "status": "Durum",
       "note": "Not",
       "save": "Kaydet",
-      "cancel": "Vazgeç"
+      "cancel": "Vazgeç",
+      "property": "Mülk (isteğe bağlı)",
+      "noProperty": "Mülk yok"
     },
     "errors": {
       "invalid": "Girilen bilgiler geçersiz. Alanları kontrol et.",
       "category": "Seçilen kategori bu işlem türüne uygun değil.",
-      "notFound": "Kayıt bulunamadı."
+      "notFound": "Kayıt bulunamadı.",
+      "property": "Seçilen mülk bulunamadı."
     }
   },
   "categories": {
@@ -209,13 +213,16 @@
       "endHint": "Boş bırakırsan süresiz devam eder.",
       "isActive": "Aktif",
       "save": "Kaydet",
-      "cancel": "Vazgeç"
+      "cancel": "Vazgeç",
+      "property": "Mülk (isteğe bağlı)",
+      "noProperty": "Mülk yok"
     },
     "errors": {
       "invalid": "Girilen bilgiler geçersiz. Alanları kontrol et.",
       "category": "Seçilen kategori bu türe uygun değil.",
       "dates": "Bitiş tarihi başlangıçtan önce olamaz.",
-      "notFound": "Kayıt bulunamadı."
+      "notFound": "Kayıt bulunamadı.",
+      "property": "Seçilen mülk bulunamadı."
     }
   },
   "installments": {
@@ -251,6 +258,60 @@
     "errors": {
       "invalid": "Girilen bilgiler geçersiz. Alanları kontrol et.",
       "category": "Seçilen kategori gider kategorisi değil.",
+      "notFound": "Kayıt bulunamadı."
+    }
+  },
+  "properties": {
+    "title": "Mülkler",
+    "subtitle": "Kiraya verdiğin ya da yönettiğin daireleri kaydet. Kira gelirlerini mülke bağlayınca tahsilat durumunu mülk bazında görürsün.",
+    "new": "Yeni mülk",
+    "newTitle": "Yeni mülk",
+    "editTitle": "Mülkü düzenle",
+    "empty": "Henüz mülk yok.",
+    "name": "Mülk adı",
+    "address": "Adres",
+    "tenantName": "Kiracı",
+    "tenantPhone": "Kiracı telefonu",
+    "notes": "Notlar",
+    "monthlyRent": "Aylık kira",
+    "noRent": "Kira kuralı yok",
+    "overdue": "{count} gecikmiş",
+    "archived": "Arşivde",
+    "edit": "Düzenle",
+    "archive": "Arşivle",
+    "unarchive": "Arşivden çıkar",
+    "delete": "Sil",
+    "confirmDelete": "Mülk silinsin mi? Bağlı kayıtlar silinmez, yalnızca mülk bağlantısı kalkar.",
+    "showArchived": "Arşivdekileri göster",
+    "hideArchived": "Arşivdekileri gizle",
+    "detail": {
+      "tenant": "Kiracı",
+      "phone": "Telefon",
+      "address": "Adres",
+      "notes": "Notlar",
+      "year": "Yıl",
+      "expected": "Beklenen",
+      "collected": "Tahsil edilen",
+      "overdueAmount": "Geciken",
+      "records": "Kira kayıtları",
+      "noRecords": "Bu yıl için bu mülke bağlı gelir kaydı yok.",
+      "markPaid": "Tahsil edildi",
+      "markPending": "Bekliyor yap",
+      "date": "Tarih",
+      "description": "Açıklama",
+      "amount": "Tutar",
+      "status": "Durum",
+      "paid": "Tahsil edildi",
+      "pending": "Bekliyor",
+      "late": "Gecikmiş",
+      "back": "Mülklere dön"
+    },
+    "form": {
+      "save": "Kaydet",
+      "cancel": "Vazgeç"
+    },
+    "errors": {
+      "invalid": "Girilen bilgiler geçersiz. Alanları kontrol et.",
       "notFound": "Kayıt bulunamadı."
     }
   }

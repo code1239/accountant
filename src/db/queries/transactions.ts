@@ -1,6 +1,6 @@
 import { and, asc, eq, gte, lte } from "drizzle-orm";
 import { db } from "@/db";
-import { categories, transactions } from "@/db/schema";
+import { categories, properties, transactions } from "@/db/schema";
 
 export type TxFilters = {
   from: string;
@@ -8,6 +8,7 @@ export type TxFilters = {
   type?: "income" | "expense";
   status?: "pending" | "paid";
   categoryId?: string;
+  propertyId?: string;
 };
 
 /** Every query takes userId: rows of other users are never reachable. */
@@ -25,9 +26,12 @@ export async function listTransactions(userId: string, f: TxFilters) {
       categoryId: transactions.categoryId,
       categoryName: categories.name,
       categoryColor: categories.color,
+      propertyId: transactions.propertyId,
+      propertyName: properties.name,
     })
     .from(transactions)
     .leftJoin(categories, eq(transactions.categoryId, categories.id))
+    .leftJoin(properties, eq(transactions.propertyId, properties.id))
     .where(
       and(
         eq(transactions.userId, userId),
@@ -36,6 +40,7 @@ export async function listTransactions(userId: string, f: TxFilters) {
         f.type ? eq(transactions.type, f.type) : undefined,
         f.status ? eq(transactions.status, f.status) : undefined,
         f.categoryId ? eq(transactions.categoryId, f.categoryId) : undefined,
+        f.propertyId ? eq(transactions.propertyId, f.propertyId) : undefined,
       ),
     )
     .orderBy(asc(transactions.dueDate), asc(transactions.title));

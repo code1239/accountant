@@ -5,6 +5,7 @@ import { getLocale } from "next-intl/server";
 import { z } from "zod";
 import { db } from "@/db";
 import { getRule } from "@/db/queries/rules";
+import { propertyBelongsToUser } from "@/db/queries/properties";
 import { categoryBelongsToUser } from "@/db/queries/transactions";
 import { recurringRules } from "@/db/schema";
 import { redirect } from "@/i18n/navigation";
@@ -14,12 +15,13 @@ import { revalidateApp } from "@/lib/revalidate";
 import { requireUser } from "@/lib/session";
 import { amountSchema, dateSchema, uuidOrEmpty } from "@/lib/validation";
 
-export type RuleState = { error?: "invalid" | "category" | "dates" | "notFound" };
+export type RuleState = { error?: "invalid" | "category" | "dates" | "property" | "notFound" };
 
 const ruleSchema = z.object({
   type: z.enum(["income", "expense"]),
   title: z.string().trim().min(1).max(160),
   categoryId: uuidOrEmpty,
+  propertyId: uuidOrEmpty.optional(),
   amount: amountSchema,
   frequency: z.enum(["monthly", "yearly"]),
   dayOfMonth: z.string().regex(/^\d{1,2}$/).transform(Number).pipe(z.number().int().min(1).max(31)),
@@ -46,6 +48,8 @@ export async function saveRuleAction(_prev: RuleState, formData: FormData): Prom
     return { error: "category" };
   }
 
+  if (d.propertyId && !(await propertyBelongsToUser(user.id, d.propertyId))) return { error: "property" };
+
   const idParse = z.string().uuid().safeParse(formData.get("id"));
   if (idParse.success && !(await getRule(user.id, idParse.data))) return { error: "notFound" };
 
@@ -53,6 +57,7 @@ export async function saveRuleAction(_prev: RuleState, formData: FormData): Prom
     type: d.type,
     title: d.title,
     categoryId: d.categoryId || null,
+    propertyId: d.propertyId || null,
     amount: d.amount,
     frequency: d.frequency,
     dayOfMonth: d.dayOfMonth,

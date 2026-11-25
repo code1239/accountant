@@ -146,6 +146,7 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
                     <td className="whitespace-nowrap py-3 pr-4">{formatDate(r.dueDate, locale)}</td>
                     <td className="py-3 pr-4">
                       <div className="font-medium">{r.title}</div>
+                      {r.propertyName && <div className="text-xs text-primary">{r.propertyName}</div>}
                       {r.source !== "manual" && (
                         <div className="text-xs text-muted">
                           {r.source === "recurring" ? t("sourceRecurring") : t("sourceInstallment")}

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftRight, CalendarClock, LayoutDashboard, Repeat, Tags, Users } from "lucide-react";
+import { ArrowLeftRight, Building2, CalendarClock, LayoutDashboard, Repeat, Tags, Users } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 
 export type NavHref =
@@ -8,6 +8,7 @@ export type NavHref =
   | "/transactions"
   | "/recurring"
   | "/installments"
+  | "/properties"
   | "/categories"
   | "/admin/users";
 
@@ -18,6 +19,7 @@ const ICONS: Record<NavHref, typeof Users> = {
   "/transactions": ArrowLeftRight,
   "/recurring": Repeat,
   "/installments": CalendarClock,
+  "/properties": Building2,
   "/categories": Tags,
   "/admin/users": Users,
 };

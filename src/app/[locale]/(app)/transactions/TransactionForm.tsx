@@ -11,6 +11,7 @@ export type TxFormInitial = {
   type: "income" | "expense";
   title: string;
   categoryId: string;
+  propertyId: string;
   amount: string;
   dueDate: string;
   status: "pending" | "paid";
@@ -18,14 +19,17 @@ export type TxFormInitial = {
 };
 
 export type CategoryOption = { id: string; name: string; type: "income" | "expense" };
+export type PropertyOption = { id: string; name: string };
 
 export function TransactionForm({
   initial,
   categories,
+  properties,
   cancelHref,
 }: {
   initial: TxFormInitial;
   categories: CategoryOption[];
+  properties: PropertyOption[];
   cancelHref: string;
 }) {
   const t = useTranslations("transactions");
@@ -74,6 +78,19 @@ export function TransactionForm({
           {options.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label htmlFor="tx-property" className={labelCls}>
+          {t("form.property")}
+        </label>
+        <select id="tx-property" name="propertyId" defaultValue={initial.propertyId} className={inputCls}>
+          <option value="">{t("form.noProperty")}</option>
+          {properties.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.name}
             </option>
           ))}
         </select>
