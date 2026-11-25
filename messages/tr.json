@@ -193,5 +193,41 @@
       "dates": "Bitiş tarihi başlangıçtan önce olamaz.",
       "notFound": "Kayıt bulunamadı."
     }
+  },
+  "installments": {
+    "title": "Taksitler",
+    "subtitle": "Taksitli alışverişlerini gir. Toplam tutar aylara bölünür ve her taksit İşlemler sayfasında görünür.",
+    "new": "Yeni taksit planı",
+    "newTitle": "Yeni taksit planı",
+    "editTitle": "Taksit planını düzenle",
+    "empty": "Henüz taksit planı yok.",
+    "progress": "{paid}/{total} ödendi",
+    "total": "Toplam",
+    "paid": "Ödenen",
+    "remaining": "Kalan",
+    "nextDue": "Sıradaki taksit",
+    "allPaid": "Tamamlandı",
+    "perMonth": "Her ayın {day}. günü",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "confirmDelete": "Plan silinsin mi? Ödenmemiş taksitler silinir; ödenmiş taksitler geçmişte kalır.",
+    "editNote": "Tutar, taksit sayısı ve tarihler sonradan değiştirilemez. Değiştirmek için planı silip yeniden oluştur.",
+    "info": "Toplam tutar taksitlere bölünür; kuruş farkı son taksite eklenir.",
+    "form": {
+      "title": "Açıklama",
+      "category": "Kategori",
+      "noCategory": "Kategorisiz",
+      "totalAmount": "Toplam tutar",
+      "count": "Taksit sayısı",
+      "startDate": "Başlangıç",
+      "dayOfMonth": "Ayın günü",
+      "save": "Kaydet",
+      "cancel": "Vazgeç"
+    },
+    "errors": {
+      "invalid": "Girilen bilgiler geçersiz. Alanları kontrol et.",
+      "category": "Seçilen kategori gider kategorisi değil.",
+      "notFound": "Kayıt bulunamadı."
+    }
   }
 }

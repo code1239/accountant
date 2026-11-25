@@ -193,5 +193,41 @@
       "dates": "The end date cannot be before the start date.",
       "notFound": "Record not found."
     }
+  },
+  "installments": {
+    "title": "Installments",
+    "subtitle": "Enter purchases paid in installments. The total is split across months and each installment shows up under Transactions.",
+    "new": "New installment plan",
+    "newTitle": "New installment plan",
+    "editTitle": "Edit installment plan",
+    "empty": "No installment plans yet.",
+    "progress": "{paid}/{total} paid",
+    "total": "Total",
+    "paid": "Paid",
+    "remaining": "Remaining",
+    "nextDue": "Next installment",
+    "allPaid": "Completed",
+    "perMonth": "Every month on day {day}",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirmDelete": "Delete this plan? Unpaid installments are removed; paid ones stay in your history.",
+    "editNote": "Amount, count and dates cannot be changed later. To change them, delete the plan and create it again.",
+    "info": "The total is split into installments; any leftover cents go on the last one.",
+    "form": {
+      "title": "Description",
+      "category": "Category",
+      "noCategory": "Uncategorized",
+      "totalAmount": "Total amount",
+      "count": "Number of installments",
+      "startDate": "Start",
+      "dayOfMonth": "Day of month",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "errors": {
+      "invalid": "The details are not valid. Check the fields.",
+      "category": "The selected category is not an expense category.",
+      "notFound": "Record not found."
+    }
   }
 }

@@ -15,6 +15,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     { href: "/dashboard", label: t("dashboard") },
     { href: "/transactions", label: t("transactions") },
     { href: "/recurring", label: t("recurring") },
+    { href: "/installments", label: t("installments") },
     { href: "/categories", label: t("categories") },
   ];
   if (user.role === "admin") items.push({ href: "/admin/users", label: t("adminUsers") });

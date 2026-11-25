@@ -48,3 +48,7 @@ Money is `numeric(14,2)`; never use floats for amounts.
 - Extend mode (`rebuild = false`, for the daily cron) only adds missing periods and never deletes.
 - `transactions.rule_id` and `installment_plan_id` are `ON DELETE SET NULL`, so deleting a rule or plan keeps its history.
 - Editing a generated row by hand sets `is_overridden = true`, which protects it from regeneration.
+
+## Installments
+- Plans are immutable except title and category (edit updates every row's label); to change amount/count/dates delete and recreate.
+- Deleting a plan removes its pending rows; paid rows stay with `installment_plan_id = NULL`.
