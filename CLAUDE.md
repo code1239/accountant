@@ -52,3 +52,12 @@ Money is `numeric(14,2)`; never use floats for amounts.
 ## Installments
 - Plans are immutable except title and category (edit updates every row's label); to change amount/count/dates delete and recreate.
 - Deleting a plan removes its pending rows; paid rows stay with `installment_plan_id = NULL`.
+
+## Deployment (Vercel Hobby, auto-deploy from GitHub)
+- Repo: github.com/code1239/accountant (private). Live: https://muhasebeciapp.vercel.app . Every push to `main` deploys.
+- **Commit identity matters.** Vercel Hobby blocks a deployment ("Deployment was blocked") when the commit author does not resolve to the account that owns the project. Before committing in any new checkout or cloud session run:
+  `git config user.name "code1239"` and `git config user.email "40316183+code1239@users.noreply.github.com"`.
+  Commits from any other address get blocked.
+- Check a deployment: `gh api repos/code1239/accountant/commits/<sha>/status` (state success / failure / pending).
+- Functions run in `fra1` (`vercel.json`), next to the Neon database in Frankfurt. Do not remove it: the default region is iad1 and makes every query slow.
+- Vercel env vars are set by the user in the Vercel dashboard; never ask for tokens or production secrets.
