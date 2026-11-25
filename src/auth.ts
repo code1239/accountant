@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { z } from "zod";
+import { authConfig } from "@/auth.config";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 
@@ -15,8 +16,7 @@ const credentialsSchema = z.object({
 });
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  session: { strategy: "jwt", maxAge: 60 * 60 * 24 * 14 },
-  trustHost: true,
+  ...authConfig,
   providers: [
     Credentials({
       credentials: { username: {}, password: {} },
@@ -31,14 +31,4 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       },
     }),
   ],
-  callbacks: {
-    jwt({ token, user }) {
-      if (user?.id) token.uid = user.id;
-      return token;
-    },
-    session({ session, token }) {
-      if (token.uid) session.user.id = token.uid as string;
-      return session;
-    },
-  },
 });

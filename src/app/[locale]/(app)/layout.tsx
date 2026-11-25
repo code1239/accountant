@@ -1,5 +1,6 @@
 import { LogOut } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { IdleTimeout } from "@/components/IdleTimeout";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
 import { NavLinks, type NavItem } from "@/components/NavLinks";
@@ -23,6 +24,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
+      <IdleTimeout />
       <aside className="flex shrink-0 flex-col gap-8 bg-sidebar p-5 md:sticky md:top-0 md:h-screen md:w-64">
         <Logo onDark />
         <NavLinks items={items} />

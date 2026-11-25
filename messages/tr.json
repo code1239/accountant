@@ -28,7 +28,9 @@
     "tagline": "Gelir ve giderlerini tek yerden takip et.",
     "f1": "Düzenli gelir, gider ve taksitler otomatik oluşur",
     "f2": "Aylık ve yıllık durumunu tek bakışta gör",
-    "f3": "Kira vadelerinde isteğe bağlı e-posta hatırlatması"
+    "f3": "Kira vadelerinde isteğe bağlı e-posta hatırlatması",
+    "signedOutIdle": "30 dakika işlem yapılmadığı için oturumun kapatıldı. Lütfen tekrar giriş yap.",
+    "signedOutExpired": "Oturumunun süresi doldu. Lütfen tekrar giriş yap."
   },
   "dashboard": {
     "title": "Genel Bakış",

@@ -7,7 +7,8 @@ import { redirect } from "@/i18n/navigation";
 import { getCurrentUser } from "@/lib/session";
 import { LoginForm } from "./LoginForm";
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ reason?: string }> }) {
+  const { reason } = await searchParams;
   if (await getCurrentUser()) redirect({ href: "/dashboard", locale: await getLocale() });
   const t = await getTranslations("login");
   const features = [
@@ -52,6 +53,11 @@ export default async function LoginPage() {
           <div className="w-full max-w-sm">
             <h1 className="text-2xl font-bold tracking-tight">{t("title")}</h1>
             <p className="mb-6 mt-1.5 text-sm text-muted">{t("subtitle")}</p>
+            {(reason === "idle" || reason === "expired") && (
+              <p role="status" className="mb-4 rounded-lg border border-border bg-card px-3 py-2 text-sm">
+                {reason === "idle" ? t("signedOutIdle") : t("signedOutExpired")}
+              </p>
+            )}
             <LoginForm />
           </div>
         </div>

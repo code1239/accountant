@@ -40,6 +40,7 @@ Money is `numeric(14,2)`; never use floats for amounts.
 - Server actions do NOT refresh the page by themselves: call `revalidatePath(...)` after mutations (see `admin/users/actions.ts`).
 - React 19 resets uncontrolled form fields after a form action; return the submitted values in the action state and use `defaultValue` (see `login/actions.ts`).
 - In proxy matcher strings avoid backslashes (a single `\.` in a JS string silently becomes `.`); use `[.]`.
+- Idle timeout (30 min, `src/lib/idle.ts`): the JWT session `maxAge` is 30 min and `src/proxy.ts` is wrapped in Auth.js `auth()` (edge-light config in `src/auth.config.ts`), so every page request re-issues the cookie; an expired cookie redirects to `/login?reason=expired`. `components/IdleTimeout.tsx` signs out after 30 min without mouse/keyboard activity (shared across tabs via localStorage) and pings `/api/auth/session` every 5 min while the user is active, so long form filling does not expire the session. Server components cannot set cookies, so `auth()` there never refreshes it.
 - Login has no rate limiting yet (bcrypt cost 12 only). Add one before exposing publicly.
 
 ## Recurring rules (src/lib/materialize.ts)

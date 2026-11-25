@@ -28,7 +28,9 @@
     "tagline": "Track your income and expenses in one place.",
     "f1": "Recurring income, expenses and installments are generated for you",
     "f2": "See your monthly and yearly position at a glance",
-    "f3": "Optional email reminders for rent due dates"
+    "f3": "Optional email reminders for rent due dates",
+    "signedOutIdle": "You were signed out after 30 minutes of inactivity. Please sign in again.",
+    "signedOutExpired": "Your session has expired. Please sign in again."
   },
   "dashboard": {
     "title": "Overview",
