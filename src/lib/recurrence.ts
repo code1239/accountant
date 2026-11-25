@@ -1,0 +1,39 @@
+import { addMonths, makeDate, parseDate } from "./dates";
+
+export type RuleSchedule = {
+  frequency: "monthly" | "yearly";
+  dayOfMonth: number;
+  monthOfYear?: number | null;
+  startDate: string;
+  endDate?: string | null;
+};
+
+/**
+ * Due dates of a rule within [from, to] (inclusive), also bounded by the rule start/end.
+ * Days past the end of a month clamp to its last day (31st -> Feb 28/29).
+ */
+export function generateOccurrences(rule: RuleSchedule, from: string, to: string): string[] {
+  const lower = rule.startDate > from ? rule.startDate : from;
+  const upper = rule.endDate && rule.endDate < to ? rule.endDate : to;
+  if (lower > upper) return [];
+
+  const start = parseDate(rule.startDate);
+  const out: string[] = [];
+
+  if (rule.frequency === "monthly") {
+    for (let i = 0; i < 12 * 60; i++) {
+      const { y, m } = addMonths(start.y, start.m, i);
+      const date = makeDate(y, m, rule.dayOfMonth);
+      if (date > upper) break;
+      if (date >= lower) out.push(date);
+    }
+  } else {
+    const month = rule.monthOfYear ?? start.m;
+    for (let y = start.y; y <= start.y + 60; y++) {
+      const date = makeDate(y, month, rule.dayOfMonth);
+      if (date > upper) break;
+      if (date >= lower) out.push(date);
+    }
+  }
+  return out;
+}
