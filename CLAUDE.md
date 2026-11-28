@@ -57,7 +57,7 @@ Money is `numeric(14,2)`; never use floats for amounts.
 - Deleting a plan removes its pending rows; paid rows stay with `installment_plan_id = NULL`.
 
 ## Deployment (Vercel Hobby, auto-deploy from GitHub)
-- Repo: github.com/code1239/accountant (private). Live: https://muhasebeciapp.vercel.app . Every push to `main` deploys.
+- Repo: github.com/code1239/accountant (public). Live: https://muhasebeciapp.vercel.app . Every push to `main` deploys.
 - **Commit identity matters.** Vercel Hobby blocks a deployment ("Deployment was blocked") when the commit author does not resolve to the account that owns the project. Before committing in any new checkout or cloud session run:
   `git config user.name "code1239"` and `git config user.email "40316183+code1239@users.noreply.github.com"`.
   Commits from any other address get blocked.
