@@ -22,6 +22,8 @@
     "subtitle": "Enter your details to access your account.",
     "username": "Username",
     "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "submit": "Sign in",
     "errorInvalid": "Incorrect username or password.",
     "errorLocked": "Too many failed attempts. Please try again in 15 minutes.",
